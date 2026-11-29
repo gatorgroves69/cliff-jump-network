@@ -9,7 +9,9 @@ A small neural network that reads physical facts about a point on a US shoreline
 | Neural network (21 → 16 → 8 → 1, 497 weights) | 0.907 | 0.803 | 0.961 |
 | Logistic regression baseline | 0.898 | 0.770 | 0.967 |
 
-The two are close to a tie: the signal is strong and mostly simple. The full write-up, with charts and limits, is in [`docs/index.html`](docs/index.html).
+The two are close to a tie: the signal is strong and mostly simple. **Read the full write-up:** https://gatorgroves69.github.io/cliff-jump-network/
+
+In a check of the five highest-scoring unrecorded points, one turned out to be a real cliff-jumping quarry that was not in the catalog.
 
 ## What is here
 
