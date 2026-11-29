@@ -5,7 +5,7 @@
 @media (prefers-color-scheme:dark){:root{--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--grid:#2c2c2a;--yes:#3987e5;--no:#d95926;--card:#232321}}
 *{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:760px;margin:0 auto;padding:48px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 12px;text-wrap:balance}
-h2{font-size:23px;margin:56px 0 12px}h3{font-size:18px;margin:32px 0 8px}p,li{color:var(--ink2)}strong{color:var(--ink)}
+h2{font-size:23px;margin:56px 0 12px}h3{font-size:18px;margin:32px 0 8px}p,li{color:var(--ink2)}strong{color:var(--ink)}a{color:var(--yes)}
 .lede{font-size:19px}.status{display:inline-block;font-size:13px;border:1px solid var(--grid);border-radius:99px;padding:2px 12px;color:var(--ink2);margin-bottom:20px}
 figure{margin:24px 0}figure.wide{background:var(--card);border-radius:12px;padding:20px}figcaption{font-size:14px;color:var(--ink2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px 28px;margin:20px 0}
@@ -20,12 +20,16 @@ svg{width:100%;height:auto;display:block}svg text{font:12px system-ui,sans-serif
 </style></head><body><main>
 <span class="status">Trained and tested on held-out states</span>
 <h1>Teaching a small neural network to recognise cliff-jumping terrain</h1>
-<p class="lede">I run CliffScout, a catalog of cliff-jumping spots. I wanted to know whether a simple neural network, given only physical facts about a point on a shoreline, can tell whether that point looks like somewhere people jump.</p>
+<p class="lede">CliffScout is an app I work on. The goal is an exhaustive list of cliff-jumping spots around the world. This is my attempt to find spots we have not found yet, using the first neural network I have ever built.</p>
 
-<h2>How I built this</h2>
-<p>I am not a programmer, and this is the first neural network I have built. I want to be straight about who did what:</p>
-<ul><li><strong>Me:</strong> the idea, what counts as a "yes" and a "no", which measurements to use and which to throw out, and typing and running every step of the network itself.</li><li><strong>AI tools:</strong> one coding agent (OpenAI's Codex) gathered the measurements from public datasets. Another assistant (Claude) checked that data, did the clean-up steps I asked for, and coached me through the code one step at a time.</li></ul>
-<p>The goal was to understand every step well enough to explain it, so this page is written in plain language.</p>
+<h2>Why I tried this</h2>
+<p>My usual way of finding spots is to send AI agents, including Claude and OpenAI's Codex, off to search for them. That works, but it only turns up places somebody has already written about.</p>
+<p>I recently learned what neural networks are through <a href="https://bluedot.org/courses">BlueDot's courses</a>, and wanted to try building one myself. The example I learned from was the classic one that reads a handwritten digit and has ten outputs, one for each digit from 0 to 9. Mine is a little different: it has a single output, which is how likely it is that a point on a body of water could be cliff jumped.</p>
+
+<h2>Who did what</h2>
+<p>I would not call myself a technical person. My background is in biology and the life sciences. I have made a few simple iOS game apps and have very beginner Python skills, and I am not a software engineer in the slightest.</p>
+<ul><li><strong>Me:</strong> the idea, what counts as a "yes" and a "no", which measurements to use and which to throw out, and typing and running each step of the network in Google Colab.</li><li><strong>Codex:</strong> the heavy lifting on data collection. I gave it a list of the measurements I wanted and strict rules, and it pulled them from public datasets for every point.</li><li><strong>Claude Code:</strong> walked me through it step by step, checked the data Codex produced, did the clean-up steps I asked for, and explained each one so I could explain it too.</li></ul>
+<p><strong>None of CliffScout's spot locations are released here.</strong> The published data has measurements for each point and no coordinates or names.</p>
 
 <h2>The question</h2>
 <p>One row of data is one point on a US shoreline. The network reads a handful of measurements about that point and gives back a single number between 0 and 1: how much the terrain resembles a known jump spot.</p>
@@ -105,7 +109,7 @@ svg{width:100%;height:auto;display:block}svg text{font:12px system-ui,sans-serif
 <div class="tw"><table><tr><th>Score</th><th>What is there</th><th>Verdict</th></tr>
 <tr><td>0.99</td><td>A flooded basalt quarry in a city park near Beaverton, Oregon, reported to be over 60 feet deep</td><td>Right kind of terrain. Swimming is banned by the park district.</td></tr>
 <tr><td>0.97</td><td>A hillside neighbourhood south-west of Portland, Oregon</td><td>Miss. Nothing there that I could find.</td></tr>
-<tr><td>0.97</td><td>A river bank beside a greenway trail in Nashville, Tennessee</td><td>Unclear. A steep bank that might be jumpable, but I found no record of anyone doing it.</td></tr>
+<tr><td>0.97</td><td>A river bank beside a greenway trail in Nashville, Tennessee</td><td>Unclear. This is the river a few kilometres below the dam that forms Percy Priest Lake, where we do have a recorded spot, so it is the same limestone-bluff country. The network had never seen anything in Tennessee, so it did not learn that from the lake. I found no record of anyone jumping here.</td></tr>
 <tr><td>0.95</td><td>A flooded open-pit iron mine in the north-west Adirondacks, New York, about two miles long</td><td>Right kind of terrain. Private land and a state clean-up site, so not somewhere to go.</td></tr>
 <tr><td>0.94</td><td>A flooded limestone quarry in a city park in Chattanooga, Tennessee, with a high rock wall over the water</td><td><strong>A real jump spot we did not have.</strong> Videos online show people jumping from the quarry wall. The city prohibits swimming there, and a swimmer drowned there.</td></tr></table></div>
 <p>Three of the five turned out to be flooded quarries or mine pits: rock walls dropping straight into deep water. That is exactly the terrain the network was meant to recognise, and it picked them from numbers alone, never having seen a name or a photo. Only one of the three was labelled as a quarry in the data.</p>
@@ -119,6 +123,13 @@ svg{width:100%;height:auto;display:block}svg text{font:12px system-ui,sans-serif
 <p>That is where it could be useful. When it gives a high score to a point that is <strong>not</strong> in the catalog, it is saying "this looks like your spots, and you do not have it". The 24 points it wrongly called "yes" in the test states are a ready-made list of places to look into, and the section above is a first pass at five of them.</p>
 <p>Two things keep me from claiming more than that. It found one real spot we did not have, out of five checked. That is encouraging, and far too few to call proof. And it copies the catalog's habits: if we mostly record spots on public land, it will favour public land and miss the kinds of places we have never recorded.</p>
 
+<h2>Where the data fell short</h2>
+<ul><li><strong>The drop at the water's edge could not be measured for about a third of the points,</strong> because they could not be matched to a mapped body of water. This is the most important measurement, so that is the biggest gap.</li><li><strong>Dam information came back nearly empty,</strong> so I dropped it.</li><li><strong>Hawaii and Alaska had to be left out,</strong> because not every public dataset covers them. That cost 35 spots.</li><li><strong>The elevation map is a 10-metre grid,</strong> which blurs small cliffs and ledges.</li><li><strong>The rock-type map is an older national version;</strong> the newest one would not download.</li><li><strong>Water depth, the thing that matters most for safety, is not available anywhere at this scale,</strong> so the network knows nothing about it.</li></ul>
+
 <h2>What this can and cannot say</h2>
-<ul><li>A "no" is an unrecorded spot, not a confirmed bad one. Some "no" points are surely jumpable.</li><li>A 10 m elevation grid smooths out small cliffs, so the measured drop understates real ledges.</li><li>Public land is partly about access, not terrain. I kept it, and have not yet tested how much the result depends on it.</li><li>The score describes terrain. It says nothing about depth, hazards, or whether jumping is allowed.</li><li>Exact locations are left out of this page and the published data on purpose.</li></ul>
+<ul><li>A "no" is an unrecorded spot, not a confirmed bad one. Some "no" points are surely jumpable.</li><li>Public land is partly about access, not terrain. I kept it, and have not yet tested how much the result depends on it.</li><li>The score describes terrain. It says nothing about depth, hazards, or whether jumping is allowed.</li><li>Exact locations are left out of this page and the published data on purpose.</li></ul>
+<h2>So, did it work?</h2>
+<p>I think so, with caveats. The network learned to tell known jump spots from ordinary shoreline in four states it had never seen, finding about nine in ten. A much simpler model did just as well, which tells me the pattern is real and not complicated.</p>
+<p>The part I care about is the last test. I asked it for places we did not have, and one of its top five was a real cliff-jumping quarry in Chattanooga that was not in CliffScout. One find is not proof. But it is the first time a spot has come to us from the shape of the land instead of from someone posting about it, and that was the whole point.</p>
+<p>The catch is built in: it can only learn from spots we have already found, so it looks for more of the same. And it knows nothing about depth, rules or safety, which is why every candidate still needs a person to check it.</p>
 </main></body></html>
