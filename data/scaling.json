@@ -1,0 +1,30 @@
+{
+ "computed_from": "training rows only",
+ "test_states": [
+  "New York",
+  "Oregon",
+  "Tennessee",
+  "Utah"
+ ],
+ "validation_states": [
+  "Michigan",
+  "New Hampshire",
+  "South Carolina",
+  "Texas",
+  "Washington"
+ ],
+ "scaling": {
+  "shore_drop_m": {
+   "mean": 3.4790838459209423,
+   "sd": 5.775969109961573
+  },
+  "ruggedness_1km": {
+   "mean": 20.46752183290528,
+   "sd": 26.408972659817653
+  },
+  "tree_cover_pct": {
+   "mean": 32.98430462950691,
+   "sd": 28.497441190526416
+  }
+ }
+}
